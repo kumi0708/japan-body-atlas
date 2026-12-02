@@ -61,9 +61,25 @@ export function generateBody(p: BodyRenderParams): BodyRenderResult {
     `C ${n(shoulderBackX+16)} ${n(shoulderY)},${n(neckBackX-8)} ${n(shoulderY-8)},${n(neckBackX)} ${n(shoulderY-28)}`,
     `C ${n(backX-4)} ${n(topY+headH*1.75)},${n(backX-8)} ${n(topY+headH*.42)},${n(cx)} ${n(topY)} Z`,
   ].join(' ');
-  const femaleHair = [`M ${n(backX-7)} ${n(topY+headH*1.06)}`,`C ${n(backX-12)} ${n(topY+headH*.18)},${n(cx-headW*.3)} ${n(topY-10)},${n(cx+headW*.55)} ${n(topY-1)}`,`C ${n(faceX-1)} ${n(topY+headH*.23)},${n(faceX-7)} ${n(topY+headH*.54)},${n(faceX-11)} ${n(topY+headH*.67)}`,`C ${n(cx+headW*.43)} ${n(topY+headH*.27)},${n(cx-headW*.2)} ${n(topY+headH*.27)},${n(backX+5)} ${n(topY+headH*.76)}`,`L ${n(backX+3)} ${n(shoulderY+4)}`,`C ${n(backX+17)} ${n(shoulderY+12)},${n(cx-1)} ${n(shoulderY+5)},${n(cx-3)} ${n(shoulderY-3)}`,`L ${n(cx-8)} ${n(topY+headH*1.42)}`,`C ${n(backX-4)} ${n(topY+headH*1.66)},${n(backX-10)} ${n(topY+headH*1.37)},${n(backX-7)} ${n(topY+headH*1.06)} Z`].join(' ');
+  const femaleHair = [
+    `M ${n(backX-7)} ${n(topY+headH*1.03)}`,
+    `C ${n(backX-10)} ${n(topY+headH*.3)},${n(cx-headW*.38)} ${n(topY-9)},${n(cx+headW*.46)} ${n(topY-2)}`,
+    `C ${n(cx+headW*.74)} ${n(topY+2)},${n(faceX-5)} ${n(topY+headH*.25)},${n(faceX-10)} ${n(topY+headH*.56)}`,
+    `C ${n(cx+headW*.45)} ${n(topY+headH*.24)},${n(cx-headW*.18)} ${n(topY+headH*.19)},${n(backX+3)} ${n(topY+headH*.72)}`,
+    `L ${n(backX+4)} ${n(topY+headH*1.58)}`,
+    `C ${n(backX+12)} ${n(topY+headH*1.69)},${n(cx-headW*.22)} ${n(topY+headH*1.7)},${n(cx-headW*.12)} ${n(topY+headH*1.57)}`,
+    `C ${n(backX-3)} ${n(topY+headH*1.7)},${n(backX-10)} ${n(topY+headH*1.34)},${n(backX-7)} ${n(topY+headH*1.03)} Z`,
+  ].join(' ');
   const maleHair = [`M ${n(backX-5)} ${n(topY+headH*1.05)}`,`C ${n(backX-8)} ${n(topY+headH*.34)},${n(cx-headW*.48)} ${n(topY-8)},${n(cx+headW*.45)} ${n(topY-2)}`,`L ${n(cx+headW*.72)} ${n(topY+7)} L ${n(cx+headW*.92)} ${n(topY+4)} L ${n(cx+headW*.84)} ${n(topY+16)}`,`C ${n(cx+headW*.58)} ${n(topY+headH*.27)},${n(cx-headW*.25)} ${n(topY+headH*.17)},${n(backX+3)} ${n(topY+headH*.72)} Z`].join(' ');
-  const clothingPath = [`M ${n(shoulderBackX)} ${n(shoulderY+10)}`,`C ${n(cx-profile.shoulderWidth*.45)} ${n(shoulderY+1)},${n(cx+profile.shoulderWidth*.45)} ${n(shoulderY-1)},${n(shoulderFrontX)} ${n(shoulderY+7)}`,`C ${n(shoulderFrontX+7)} ${n(shoulderY+37)},${n(cx+(profile.torsoDepth-3)*width)} ${n(bottomY-18)},${n(cx+(profile.torsoDepth-3)*width)} ${n(bottomY)}`,`L ${n(cx-(profile.torsoDepth-8)*width)} ${n(bottomY)}`,`C ${n(cx-profile.torsoDepth*width)} ${n(bottomY-28)},${n(shoulderBackX-7)} ${n(shoulderY+34)},${n(shoulderBackX)} ${n(shoulderY+10)} Z`].join(' ');
+  const clothingPath = [
+    `M ${n(shoulderBackX)} ${n(shoulderY+12)}`,
+    `C ${n(shoulderBackX+15)} ${n(shoulderY+3)},${n(neckBackX-8)} ${n(shoulderY-2)},${n(neckBackX-2)} ${n(shoulderY-8)}`,
+    `C ${n(cx-7)} ${n(shoulderY+9)},${n(cx+8)} ${n(shoulderY+10)},${n(neckFrontX+3)} ${n(shoulderY-8)}`,
+    `C ${n(neckFrontX+12)} ${n(shoulderY-2)},${n(shoulderFrontX-15)} ${n(shoulderY+1)},${n(shoulderFrontX)} ${n(shoulderY+9)}`,
+    `C ${n(shoulderFrontX+7)} ${n(shoulderY+37)},${n(cx+(profile.torsoDepth-3)*width)} ${n(bottomY-18)},${n(cx+(profile.torsoDepth-3)*width)} ${n(bottomY)}`,
+    `L ${n(cx-(profile.torsoDepth-8)*width)} ${n(bottomY)}`,
+    `C ${n(cx-profile.torsoDepth*width)} ${n(bottomY-28)},${n(shoulderBackX-7)} ${n(shoulderY+36)},${n(shoulderBackX)} ${n(shoulderY+12)} Z`,
+  ].join(' ');
   const facialFeaturePaths = [
     `M ${n(cx+headW*.46)} ${n(topY+headH*.82)} C ${n(cx+headW*.58)} ${n(topY+headH*.76)},${n(cx+headW*.7)} ${n(topY+headH*.78)},${n(cx+headW*.77)} ${n(topY+headH*.85)}`,
     `M ${n(landmarks.mouth.x-2)} ${n(landmarks.mouth.y)} C ${n(landmarks.mouth.x+3)} ${n(landmarks.mouth.y+2)},${n(landmarks.mouth.x+7)} ${n(landmarks.mouth.y+2)},${n(landmarks.mouth.x+11)} ${n(landmarks.mouth.y-1)}`,

@@ -40,7 +40,6 @@ export function BodySilhouette({ stat, national, label, muted = false }: {
         <line className="shoulder-guide" x1="29" x2="194" y1="151" y2="151" />
         <path className="skin" d={result.outlinePath} />
         <path className="clothing" d={result.clothingPath} fill={`url(#cloth-${stat.prefectureCode})`} />
-        <path className="collar" d="M 91 151 C 98 164, 122 164, 132 151" />
         <path className="hair" d={result.hairPath} />
         {result.facialFeaturePaths.map((d, index) => <path className="face" key={index} d={d} />)}
       </svg>
