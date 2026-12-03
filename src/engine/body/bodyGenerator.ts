@@ -1,4 +1,5 @@
 import type { BodyRenderParams, BodyRenderResult, Point } from './types';
+import { shoulderDrop } from './curveFunctions';
 
 type Profile = { headWidth: number; headHeight: number; neckWidth: number; shoulderWidth: number; torsoDepth: number; faceProjection: number };
 const profiles: Record<number, Profile> = {
@@ -39,6 +40,25 @@ export function generateBody(p: BodyRenderParams): BodyRenderResult {
   const neckFrontX = cx + profile.neckWidth / 2, neckBackX = cx - profile.neckWidth / 2;
   const shoulderFrontX = cx + profile.shoulderWidth * width, shoulderBackX = cx - profile.shoulderWidth * width;
   const bottomY = 244;
+  const shoulderTotalDrop = 13 + (p.age - 5) / 12 * 3;
+  const backShoulderSpan = neckBackX - shoulderBackX;
+  const frontShoulderSpan = shoulderFrontX - neckFrontX;
+  const backShoulderControl1 = {
+    x: neckBackX - backShoulderSpan * 0.32,
+    y: shoulderY - 8 + shoulderDrop(0.32, shoulderTotalDrop),
+  };
+  const backShoulderControl2 = {
+    x: neckBackX - backShoulderSpan * 0.72,
+    y: shoulderY - 8 + shoulderDrop(0.72, shoulderTotalDrop),
+  };
+  const frontShoulderControl1 = {
+    x: neckFrontX + frontShoulderSpan * 0.3,
+    y: shoulderY - 8 + shoulderDrop(0.3, shoulderTotalDrop),
+  };
+  const frontShoulderControl2 = {
+    x: neckFrontX + frontShoulderSpan * 0.72,
+    y: shoulderY - 8 + shoulderDrop(0.72, shoulderTotalDrop),
+  };
   const landmarks: Record<string, Point> = {
     headTop: { x: cx, y: topY }, forehead: { x: faceX - 4, y: topY + headH * .58 },
     noseTip: { x: faceX + 3, y: topY + headH * 1.08 }, mouth: { x: faceX - 5, y: topY + headH * 1.36 },
@@ -73,9 +93,9 @@ export function generateBody(p: BodyRenderParams): BodyRenderResult {
   const maleHair = [`M ${n(backX-5)} ${n(topY+headH*1.05)}`,`C ${n(backX-8)} ${n(topY+headH*.34)},${n(cx-headW*.48)} ${n(topY-8)},${n(cx+headW*.45)} ${n(topY-2)}`,`L ${n(cx+headW*.72)} ${n(topY+7)} L ${n(cx+headW*.92)} ${n(topY+4)} L ${n(cx+headW*.84)} ${n(topY+16)}`,`C ${n(cx+headW*.58)} ${n(topY+headH*.27)},${n(cx-headW*.25)} ${n(topY+headH*.17)},${n(backX+3)} ${n(topY+headH*.72)} Z`].join(' ');
   const clothingPath = [
     `M ${n(shoulderBackX)} ${n(shoulderY+12)}`,
-    `C ${n(shoulderBackX+15)} ${n(shoulderY+3)},${n(neckBackX-8)} ${n(shoulderY-2)},${n(neckBackX-2)} ${n(shoulderY-8)}`,
+    `C ${n(backShoulderControl2.x)} ${n(backShoulderControl2.y)},${n(backShoulderControl1.x)} ${n(backShoulderControl1.y)},${n(neckBackX-2)} ${n(shoulderY-8)}`,
     `C ${n(cx-7)} ${n(shoulderY+9)},${n(cx+8)} ${n(shoulderY+10)},${n(neckFrontX+3)} ${n(shoulderY-8)}`,
-    `C ${n(neckFrontX+12)} ${n(shoulderY-2)},${n(shoulderFrontX-15)} ${n(shoulderY+1)},${n(shoulderFrontX)} ${n(shoulderY+9)}`,
+    `C ${n(frontShoulderControl1.x)} ${n(frontShoulderControl1.y)},${n(frontShoulderControl2.x)} ${n(frontShoulderControl2.y)},${n(shoulderFrontX)} ${n(shoulderY+9)}`,
     `C ${n(shoulderFrontX+7)} ${n(shoulderY+37)},${n(cx+(profile.torsoDepth-3)*width)} ${n(bottomY-18)},${n(cx+(profile.torsoDepth-3)*width)} ${n(bottomY)}`,
     `L ${n(cx-(profile.torsoDepth-8)*width)} ${n(bottomY)}`,
     `C ${n(cx-profile.torsoDepth*width)} ${n(bottomY-28)},${n(shoulderBackX-7)} ${n(shoulderY+36)},${n(shoulderBackX)} ${n(shoulderY+12)} Z`,
